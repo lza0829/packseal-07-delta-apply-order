@@ -200,6 +200,19 @@ th { color: var(--mute); font-weight: 600; }
 .attest.bad { background: var(--risk-soft); border-color: #e0b19d; }
 .attest b { font-size: 1.35rem; font-family: "Fraunces", Georgia, serif; }
 
+/* 叠序对拍 */
+.digest { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.82rem; color: var(--mute); }
+.risk-txt { color: var(--risk); font-weight: 700; }
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.tag-ok { background: var(--teal-soft); color: var(--teal); border: 1px solid #9bcbb8; }
+.tag-bad { background: var(--risk-soft); color: var(--risk); border: 1px solid #e0b19d; }
+
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; }
   .meters {
@@ -210,4 +223,86 @@ th { color: var(--mute); font-weight: 600; }
 @media (max-width: 520px) {
   .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ops { grid-template-columns: 1fr; }
+}
+
+/* 增量叠层序：层灯与操作卡 */
+.delta-head { margin-top: 1.4rem; }
+.delta-head h3 {
+  font-family: "Fraunces", "Noto Serif SC", Georgia, serif;
+  font-size: 1.1rem;
+  margin: 0;
+}
+.lamps {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+.lamp-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  background: #f7faf8;
+  padding: 0.6rem 0.75rem;
+  border-radius: 2px;
+}
+.lamp-pack { font-weight: 700; min-width: 3.2rem; }
+.lamp-cells { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.lamp-cells .cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--mute);
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+/* 只有连续前缀的真票点亮，跳序格保持灰，禁止跳序画齐 */
+.lamp-cells .cell.on {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #f4faf7;
+}
+.lamp-cells .cell.torn {
+  background: var(--risk-soft);
+  border-color: var(--risk);
+  color: var(--risk);
+}
+.lamp-meta { color: var(--mute); font-size: 0.82rem; margin-left: auto; }
+
+.delta-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  align-items: end;
+  border-top: 1px dashed var(--line);
+  padding-top: 1rem;
+}
+.delta-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--mute);
+  font-weight: 600;
+}
+.delta-form input {
+  font: inherit;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  width: 100%;
+}
+.delta-form input:focus { outline: 2px solid var(--teal); outline-offset: -1px; }
+@media (max-width: 860px) {
+  .delta-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .delta-form { grid-template-columns: 1fr; }
 }
